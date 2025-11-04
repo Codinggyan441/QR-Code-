@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Unique QR Code Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- qr-code-styling (modern, supports logos and styling) -->
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="card">
+        <div class="controls">
+            <div>
+                <h2 class="title">Unique QR Code Generator</h2>
+                <p class="sub">Generate branded, unique-looking QR codes with consistent themes or cryptographically
+                    random styles.</p>
+            </div>
+
+            <div class="row">
+                <label for="data">Data (URL or text)</label>
+                <input id="data" type="text" placeholder="https://your-website.com/product/123 or any text" />
+            </div>
+
+            <div class="row inline">
+                <div>
+                    <label for="size">Size</label>
+                    <select id="size">
+                        <option value="256">256</option>
+                        <option value="320" selected>320</option>
+                        <option value="512">512</option>
+                        <option value="768">768</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="ec">Error correction</label>
+                    <select id="ec">
+                        <option value="L">L (7%)</option>
+                        <option value="M" selected>M (15%)</option>
+                        <option value="Q">Q (25%)</option>
+                        <option value="H">H (30%)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row inline">
+                <div class="switch">
+                    <input id="uniqueMode" type="checkbox" />
+                    <label for="uniqueMode">Unique mode (crypto-random)</label>
+                </div>
+                <div class="switch">
+                    <input id="withLogo" type="checkbox" />
+                    <label for="withLogo">Center logo</label>
+                </div>
+            </div>
+
+            <div class="row">
+                <label for="logoUrl">Logo URL (PNG/SVG, optional)</label>
+                <input id="logoUrl" type="url" placeholder="https://example.com/logo.svg" />
+                <span class="hint">Tip: Use an SVG or transparent PNG for best results.</span>
+            </div>
+
+            <div class="actions">
+                <button class="primary" id="generateBtn">Generate</button>
+                <button id="downloadPng">Download PNG</button>
+                <button id="downloadSvg">Download SVG</button>
+                <button id="shareBtn">Share</button>
+            </div>
+        </div>
+
+        <div class="qr-wrap">
+            <div class="preview" id="qr"></div>
+            <div class="meta" id="meta">Waiting for input…</div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
